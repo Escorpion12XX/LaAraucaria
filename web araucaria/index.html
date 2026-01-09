@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudio de Arte - Aula Virtual</title>
+    <style>
+        /* --- ESTILOS GENERALES (CSS) --- */
+        :root {
+            --primary: #d4a5a5; /* Rosa viejo */
+            --primary-dark: #c08e8e;
+            --secondary: #423019;
+            --bg: #faf5ee;
+            --white: #ffffff;
+            --success: #6bbb6b;
+        }
+        
+        .hero-text h1,
+        .hero-text h2,
+        .hero-text p {
+            color: #7e675a; /* color del texto */
+        }
+
+        .hero-text h1,
+        .hero-text h2,
+        .hero-text p {
+            text-shadow: none;
+        }
+
+
+
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background-color: var(--bg); color: var(--secondary); }
+        
+        /* Navegación */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background-color: var(--white); box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        .logo { font-weight: bold; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; }
+
+        .logo img {
+            height: 100px;
+            width: auto;
+            display: block;
+        }
+        
+        /* Sistema de Vistas (Páginas) */
+        .view-section { display: none; min-height: 80vh; }
+        .active-view { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Portada */
+        header { height: 50vh; background-image: url('Araucaria.png'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--white); text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        header h1 { font-size: 3rem; margin: 0; }
+        
+        /* Botones */
+        .btn { background-color: var(--primary); color: var(--white); padding: 10px 25px; border: none; border-radius: 30px; cursor: pointer; font-size: 1rem; margin-top: 10px; transition: 0.3s; }
+        .btn:hover { background-color: var(--primary-dark); transform: scale(1.05); }
+        .btn-secondary { background-color: #777; }
+        .btn-danger { background-color: #ff6b6b; font-size: 0.8rem; padding: 5px 10px; margin-left: 10px; }
+
+        /* Grilla de Actividades */
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; max-width: 1000px; margin: 40px auto; padding: 0 20px; }
+        .card { background: var(--white); border-radius: 15px; padding: 30px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); text-align: center; cursor: pointer; transition: transform 0.3s; }
+        .card:hover { transform: translateY(-10px); }
+        .icon { font-size: 3rem; display: block; margin-bottom: 10px; }
+
+        /* Formularios (Admin) */
+        .form-container { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        input, select, textarea { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; box-sizing: border-box; font-family: inherit; }
+        
+        /* Publicaciones (Clases) */
+        .posts-feed { max-width: 800px; margin: 0 auto; padding: 20px; }
+        .post-card { background: white; border-left: 5px solid var(--primary); padding: 20px; margin-bottom: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .post-date { color: #999; font-size: 0.8rem; margin-top: 5px; }
+        .post-tag { background: #eee; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; color: #555; }
+
+        /* Modal de Login */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+        .modal-content { background-color: var(--white); padding: 40px; border-radius: 10px; text-align: center; width: 90%; max-width: 400px; position: relative; }
+        .close-btn { position: absolute; top: 10px; right: 20px; font-size: 24px; cursor: pointer; color: #aaa; }
+        
+        footer { background-color: var(--secondary); color: var(--white); text-align: center; padding: 20px; margin-top: 50px; }
+        footer a { color: var(--primary); text-decoration: none; }
+    </style>
+</head>
+<body>
+    
+    <nav>
+        <div class="logo" onclick="irAInicio()">
+            <img src="Logo de la araucaria.png" alt="La Araucaria Deco Shabby Chic">
+        </div>
+        <div>
+            <button onclick="irAInicio()" class="btn btn-secondary" style="font-size: 0.8rem;">🏠 Inicio</button>
+        </div>
+    </nav>
+
+
+    <div id="vista-home"  style="font-family:'Brush Script',cursive; font-size: 18px;" class="view-section active-view">
+        <header class="hero-text">
+            <h1>Bienvenidos a los Talleres</h1>
+            <h2>"La Araucaria Deco Shabby Chic"</h2>
+            <p>Explora tu creatividad y aprende nuevas técnicas</p>
+            <p></p>
+            <p></p>
+            <a href="#actividades" class="btn">Ver Actividades</a>
+        </header>
+
+        <section id="actividades">
+            <h2 style="text-align: center; margin-top: 40px;">Nuestras Clases</h2>
+            <div class="grid-container">
+                <div class="card" onclick="pedirPassword('Macramé')"><span class="icon">🧶</span><h3>Macramé</h3></div>
+                <div class="card" onclick="pedirPassword('Arte Mix Media')"><span class="icon">🎨</span><h3>Arte Mix Media</h3></div>
+                <div class="card" onclick="pedirPassword('Pintura Decorativa')"><span class="icon">🖌️</span><h3>Pintura Decorativa</h3></div>
+                <div class="card" onclick="pedirPassword('Mosaiquismo')"><span class="icon">🧩</span><h3>Mosaiquismo</h3></div>
+                <div class="card" onclick="pedirPassword('Bordado')"><span class="icon">🪡</span><h3>Bordado</h3></div>
+            </div>
+        </section>
+    </div>
+
+    <div id="vista-admin" class="view-section">
+        <div style="background: var(--secondary); color: white; padding: 20px; text-align: center;">
+            <h2>👩‍🏫 Panel de Profesora</h2>
+            <p>Aquí puedes publicar nuevas clases para tus alumnas.</p>
+        </div>
+
+        <div class="form-container">
+            <h3>Nueva Publicación</h3>
+            <input type="text" id="adminTitulo" placeholder="Título de la clase (Ej: Nudos Básicos)">
+            
+            <label>Categoría:</label>
+            <select id="adminCategoria">
+                <option value="Macramé">Macramé</option>
+                <option value="Arte Mix Media">Mix Media</option>
+                <option value="Pintura Decorativa">Pintura Decorativa</option>
+                <option value="Mosaiquismo">Mosaiquismo</option>
+                <option value="Bordado">Bordado</option>
+            </select>
+
+            <textarea id="adminContenido" rows="5" placeholder="Escribe aquí la consigna, pega links de YouTube o describe la actividad..."></textarea>
+            
+            <button class="btn" onclick="publicarClase()">Publicar Clase</button>
+        </div>
+
+        <div class="posts-feed">
+            <h3 style="text-align: center;">Historial de Publicaciones</h3>
+            <div id="lista-admin-publicaciones">
+                </div>
+        </div>
+    </div>
+
+    <div id="vista-aula" class="view-section">
+        <div style="background: var(--primary); color: white; padding: 30px; text-align: center;">
+            <h1 id="tituloAula">Clase de...</h1>
+            <p>Material exclusivo para alumnas</p>
+        </div>
+
+        <div id="feed-alumnas" class="posts-feed">
+            </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Estudio de Arte.</p>
+        <a href="#" onclick="pedirPassword('admin')">🔒 Acceso Profesora</a>
+    </footer>
+
+    <div id="modalLogin" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+            <h3 id="modalTitulo">Acceso Restringido</h3>
+            <p id="modalDesc">Ingresa el código:</p>
+            <input type="password" id="inputCodigo">
+            <button class="btn" onclick="verificarCodigo()">Ingresar</button>
+            <p id="errorMsg" style="color:red; display:none; margin-top:10px;">Código incorrecto.</p>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURACIÓN DE CONTRASEÑAS ---
+        const CODIGOS = {
+            "admin": "profe123",            // Contraseña para TI (Profesora)
+            "Macramé": "macrame2026",         // Contraseña Alumnas
+            "Arte Mix Media": "mix2026",
+            "Pintura Decorativa": "pintura2026",
+            "Mosaiquismo": "mosaico2026",
+            "Bordado": "hilos2026"
+        };
+
+        // Variables de estado
+        let categoriaActual = "";
+        let modoAdmin = false;
+
+        // --- 2. SISTEMA DE NAVEGACIÓN ---
+        function cambiarVista(idVista) {
+            // Ocultar todas las vistas
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active-view'));
+            // Mostrar la elegida
+            document.getElementById(idVista).classList.add('active-view');
+            // Ir arriba
+            window.scrollTo(0, 0);
+        }
+
+        function irAInicio() {
+            cambiarVista('vista-home');
+        }
+
+        // --- 3. MODAL Y VERIFICACIÓN ---
+        const modal = document.getElementById('modalLogin');
+        const inputCod = document.getElementById('inputCodigo');
+        const errorMsg = document.getElementById('errorMsg');
+
+        function pedirPassword(categoria) {
+            categoriaActual = categoria;
+            document.getElementById('modalTitulo').innerText = (categoria === 'admin') ? 'Acceso Profesora' : 'Clase de ' + categoria;
+            document.getElementById('modalDesc').innerText = (categoria === 'admin') ? 'Contraseña de administración:' : 'Ingresa tu código de alumna:';
+            modal.style.display = 'flex';
+            inputCod.value = '';
+            errorMsg.style.display = 'none';
+        }
+
+        function cerrarModal() {
+            modal.style.display = 'none';
+        }
+
+        function verificarCodigo() {
+            const codigoIngresado = inputCod.value;
+            const codigoCorrecto = CODIGOS[categoriaActual];
+
+            if (codigoIngresado === codigoCorrecto) {
+                cerrarModal();
+                if (categoriaActual === 'admin') {
+                    entrarComoAdmin();
+                } else {
+                    entrarComoAlumna(categoriaActual);
+                }
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // --- 4. LÓGICA DE BASE DE DATOS (LOCALSTORAGE) ---
+        
+        // Obtener clases guardadas
+        function obtenerClases() {
+            const clasesGuardadas = localStorage.getItem('clasesArteDB');
+            return clasesGuardadas ? JSON.parse(clasesGuardadas) : [];
+        }
+
+        // Guardar array de clases
+        function guardarClases(arrayClases) {
+            localStorage.setItem('clasesArteDB', JSON.stringify(arrayClases));
+        }
+
+        // --- 5. FUNCIONES DE PROFESORA (ADMIN) ---
+        function entrarComoAdmin() {
+            cambiarVista('vista-admin');
+            renderizarListaAdmin();
+        }
+
+        function publicarClase() {
+            const titulo = document.getElementById('adminTitulo').value;
+            const cat = document.getElementById('adminCategoria').value;
+            const contenido = document.getElementById('adminContenido').value;
+
+            if (!titulo || !contenido) {
+                alert("Por favor completa el título y el contenido.");
+                return;
+            }
+
+            const nuevaClase = {
+                id: Date.now(), // ID único basado en fecha
+                titulo: titulo,
+                categoria: cat,
+                contenido: contenido,
+                fecha: new Date().toLocaleDateString()
+            };
+
+            const clases = obtenerClases();
+            clases.push(nuevaClase);
+            guardarClases(clases);
+
+            alert("¡Clase publicada con éxito!");
+            
+            // Limpiar formulario
+            document.getElementById('adminTitulo').value = '';
+            document.getElementById('adminContenido').value = '';
+            renderizarListaAdmin(); // Actualizar lista
+        }
+
+        function borrarClase(id) {
+            if(confirm("¿Estás segura de borrar esta clase?")) {
+                let clases = obtenerClases();
+                clases = clases.filter(c => c.id !== id);
+                guardarClases(clases);
+                renderizarListaAdmin();
+            }
+        }
+
+        function renderizarListaAdmin() {
+            const contenedor = document.getElementById('lista-admin-publicaciones');
+            const clases = obtenerClases();
+            contenedor.innerHTML = '';
+
+            // Mostrar las más nuevas primero
+            clases.reverse().forEach(c => {
+                contenedor.innerHTML += `
+                    <div class="post-card">
+                        <span class="post-tag">${c.categoria}</span>
+                        <h3 style="word-wrap: break-word; overflow-wrap: break-word;">${c.titulo}</h3>
+                        <div style="white-space: pre-line; overflow-wrap: break-word;">${convertirLinks(c.contenido)}</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+                            <span class="post-date">Publicado: ${c.fecha}</span>
+                            <button class="btn btn-danger" onclick="borrarClase(${c.id})">Borrar</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- 6. FUNCIONES DE ALUMNA ---
+        function entrarComoAlumna(categoria) {
+            cambiarVista('vista-aula');
+            document.getElementById('tituloAula').innerText = "Clases de " + categoria;
+            
+            const contenedor = document.getElementById('feed-alumnas');
+            const clases = obtenerClases();
+            contenedor.innerHTML = '';
+
+            // Filtrar SOLO las clases de la categoría seleccionada
+            const clasesFiltradas = clases.filter(c => c.categoria === categoria);
+
+            if (clasesFiltradas.length === 0) {
+                contenedor.innerHTML = `<p style="text-align:center; color:#777;">Aún no hay actividades publicadas para ${categoria}.</p>`;
+            } else {
+                clasesFiltradas.reverse().forEach(c => {
+                    contenedor.innerHTML += `
+                        <div class="post-card">
+                            <h3 style="word-wrap: break-word; overflow-wrap: break-word;">${c.titulo}</h3>
+                            <div style="white-space: pre-line; overflow-wrap: break-word;">${convertirLinks(c.contenido)}</div>
+                            <hr style="border:0; border-top:1px solid #eee; margin:15px 0;">
+                            <span class="post-date">Fecha: ${c.fecha}</span>
+                        </div>
+                    `;
+                });
+            }
+        }
+
+        // Cerrar modal al hacer click afuera
+        window.onclick = function(event) {
+            if (event.target == modal) cerrarModal();
+        }
+
+        function convertirLinks(texto) {
+            const ytRegex = /(https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([^\s&]+))/g;
+             texto = texto.replace(ytRegex, (match, url, id) => {
+                return `
+                <div style="margin:15px 0;">
+                    <iframe
+                    src="https://www.youtube.com/embed/${id}"
+                    width="100%"
+                    height="315"
+                    frameborder="0"
+                    allowfullscreen>
+                    </iframe>
+                    <div style="margin-top:6px; font-size:14px;">
+                        <a href="https://youtu.be/${id}"
+                        ▶ Mirar en YouTube
+                            </a>
+                            </div>
+                            </div>
+                            `;
+                        });
+                        texto = texto.replace(/(https?:\/\/[^\s]+)/g, (url) => {
+                            if (url.includes("youtube.com/embed")) return url;
+                            return `
+                            <div style="margin:10px 0;">
+                                <a href="${url}" target="_blank" rel="noopener noreferrer">
+                                    ${url}
+                                    </a>
+                                    </div>
+                                    `;
+                                });
+                                return texto;
+                            }
+                    
+</script>
+</body>
+</html>
